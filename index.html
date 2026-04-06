@@ -1,6 +1,19 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+  import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+  
+  const firebaseConfig = { /* API KEY ANDA SUDAH ADA */ };
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  
+  // Auto login anonymous setiap halaman dimuat
+  signInAnonymously(auth).catch(console.error);
+  
+  window.firebaseAuth = auth;
+</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
     <meta name="theme-color" content="#2b67f6">
